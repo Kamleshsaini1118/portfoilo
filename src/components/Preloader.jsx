@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const WORDS = ["BUILD", "THINGS", "THAT", "MATTER"];
+const WORDS = ["BUILD", "THINGS", "THAT", "MATTER", "KAMLESH"];
 const WORD_DURATION = 1100;
 
 const Preloader = ({ onFinish }) => {
