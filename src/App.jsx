@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import BackgroundCanvas from "./components/BackgroundCanvas";
@@ -19,20 +19,17 @@ function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Home />} />
-        <Route path="/work" element={<ProjectsPage />} />
-        <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        {/* Keep legacy routes working seamlessly */}
-        <Route path="/experience" element={<ExperiencePage />} />
-        <Route path="/skills" element={<SkillsPage />} />
-        <Route path="/achievements" element={<AchievementsPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AnimatePresence>
+    <Routes location={location} key={location.pathname}>
+      <Route path="/" element={<Home />} />
+      <Route path="/work" element={<ProjectsPage />} />
+      <Route path="/projects" element={<ProjectsPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/contact" element={<ContactPage />} />
+      <Route path="/experience" element={<ExperiencePage />} />
+      <Route path="/skills" element={<SkillsPage />} />
+      <Route path="/achievements" element={<AchievementsPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 
@@ -66,30 +63,32 @@ function App() {
   };
 
   return (
-    <Router>
-      {/* Initial Kinetic Word-Flash Preloader (BUILD -> THINGS -> THAT -> MATTER) */}
-      {showPreloader && <Preloader onFinish={handlePreloaderFinish} />}
+    <MotionConfig reducedMotion="user">
+      <Router>
+        {/* Initial Kinetic Word-Flash Preloader */}
+        {showPreloader && <Preloader onFinish={handlePreloaderFinish} />}
 
-      {/* Curved SVG Route Transition Overlay */}
-      <PageTransition theme={theme} />
+        {/* Theme-aware Curved SVG Route Transition Overlay */}
+        <PageTransition theme={theme} />
 
-      <div
-        className="relative min-h-screen transition-colors duration-300 selection:bg-[#ff5d1f] selection:text-white"
-        style={{ backgroundColor: "var(--bg)", color: "var(--ink)" }}
-      >
-        {/* Context-aware editorial background + scroll progress line */}
-        <BackgroundCanvas />
+        <div
+          className="relative min-h-screen transition-colors duration-250 selection:bg-[#ff5d1f] selection:text-white"
+          style={{ backgroundColor: "var(--bg)", color: "var(--ink)" }}
+        >
+          {/* GPU-composited context-aware background + scroll progress */}
+          <BackgroundCanvas />
 
-        {/* Persistent Editorial Navigation */}
-        <Navbar theme={theme} toggleTheme={toggleTheme} />
+          {/* Persistent Editorial Navigation */}
+          <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-        {/* Route Views */}
-        <AnimatedRoutes />
+          {/* Route Views */}
+          <AnimatedRoutes />
 
-        {/* Full-bleed Dark Closing Footer */}
-        <Footer />
-      </div>
-    </Router>
+          {/* Full-bleed Dark Closing Footer */}
+          <Footer />
+        </div>
+      </Router>
+    </MotionConfig>
   );
 }
 

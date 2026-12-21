@@ -14,7 +14,7 @@
   --accent-hover: #e44d13;
   --pill-bg: #1c1d20;
   --pill-ink: #ffffff;
-  --nav-bg: rgba(254, 255, 248, 0.88);
+  --nav-bg: rgba(254, 255, 248, 0.96);
   --font-display: "Space Grotesk", "DM Sans", sans-serif;
   --font-condensed: "Barlow Condensed", "Space Grotesk", sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
@@ -35,7 +35,7 @@ html.dark {
   --accent-hover: #ff743d;
   --pill-bg: #1c1d20;
   --pill-ink: #ffffff;
-  --nav-bg: rgba(10, 10, 11, 0.86);
+  --nav-bg: rgba(10, 10, 11, 0.96);
 }
 
 @layer base {
@@ -49,7 +49,7 @@ html.dark {
     background-color: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -76,7 +76,6 @@ html.dark {
   font-family: var(--font-mono);
 }
 
-/* Editorial surfaces (no heavy glass blur) */
 .editorial-surface {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -102,7 +101,7 @@ html.dark {
   padding: 0.9rem 0;
   color: var(--ink);
   font-size: 0.95rem;
-  transition: border-color 0.25s ease;
+  transition: border-color 0.2s ease;
 }
 
 .editorial-input::placeholder {
@@ -114,42 +113,155 @@ html.dark {
   border-bottom-color: var(--accent);
 }
 
-/* Aesthetic Home Background: Subtle Drafting Grid */
+/* Lightweight Drafting Grid (CSS only, zero repaint overhead) */
 .editorial-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(17, 17, 16, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 16, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(17, 17, 16, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 16, 0.04) 1px, transparent 1px);
   background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 35%, transparent 100%);
 }
 
 html.dark .editorial-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(244, 241, 234, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 241, 234, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(244, 241, 234, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 234, 0.04) 1px, transparent 1px);
 }
 
 /* Blueprint dot-matrix background for Work & Contact pages */
 .editorial-dots-bg {
-  background-image: radial-gradient(rgba(17, 17, 16, 0.11) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black 30%, transparent 100%);
+  background-image: radial-gradient(rgba(17, 17, 16, 0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
 }
 
 html.dark .editorial-dots-bg {
-  background-image: radial-gradient(rgba(244, 241, 234, 0.11) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(244, 241, 234, 0.1) 1px, transparent 1px);
 }
 
-/* Fine tactile print grain overlay */
-.editorial-grain {
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* 60fps GPU-Composited Ambient Keyframes (transform & opacity only!) */
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
-html.dark .editorial-grain {
-  opacity: 0.04;
+@keyframes orbDrift1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(48px, -32px, 0) scale(1.06); }
+}
+
+@keyframes orbDrift2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-44px, 38px, 0) scale(0.95); }
+}
+
+@keyframes orbDrift3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(36px, -24px, 0) scale(1.04); }
+}
+
+.ambient-orb-1 { animation: orbDrift1 22s ease-in-out infinite; }
+.ambient-orb-2 { animation: orbDrift2 26s ease-in-out infinite; }
+.ambient-orb-3 { animation: orbDrift3 30s ease-in-out infinite; }
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.ambient-spin-slow {
+  will-change: transform;
+  animation: spinSlow 85s linear infinite;
+}
+
+.ambient-spin-reverse {
+  will-change: transform;
+  animation: spinReverse 70s linear infinite;
+}
+
+@keyframes floatDot {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.25; }
+  50% { transform: translate3d(0, -16px, 0); opacity: 0.55; }
+}
+
+.ambient-float-dot {
+  will-change: transform, opacity;
+  animation: floatDot 8s ease-in-out infinite;
+}
+
+@keyframes scanlineMove {
+  0% { transform: translate3d(0, -5vh, 0); }
+  100% { transform: translate3d(0, 105vh, 0); }
+}
+
+.ambient-scanline {
+  will-change: transform;
+  animation: scanlineMove 16s linear infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(12deg); }
+  50% { transform: translate3d(0, -20px, 0) rotate(18deg); }
+}
+
+@keyframes floatCardAlt {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+  50% { transform: translate3d(0, 18px, 0) rotate(-14deg); }
+}
+
+.ambient-float-card {
+  will-change: transform;
+  animation: floatCard 16s ease-in-out infinite;
+}
+
+.ambient-float-card-alt {
+  will-change: transform;
+  animation: floatCardAlt 19s ease-in-out infinite;
+}
+
+@keyframes breatheContour {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.03); }
+}
+
+.ambient-breathe {
+  will-change: transform;
+  animation: breatheContour 24s ease-in-out infinite;
+}
+
+@keyframes signalPulse {
+  0% { transform: scale(0.35); opacity: 0.28; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.ambient-pulse-ring {
+  will-change: transform, opacity;
+  animation: signalPulse 7.5s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb-1,
+  .ambient-orb-2,
+  .ambient-orb-3,
+  .ambient-spin-slow,
+  .ambient-spin-reverse,
+  .ambient-float-dot,
+  .ambient-scanline,
+  .ambient-float-card,
+  .ambient-float-card-alt,
+  .ambient-breathe,
+  .ambient-pulse-ring {
+    animation: none !important;
+  }
+}
+
+.contain-strict {
+  contain: strict;
 }
 
 /* Hide scrollbar utility */
@@ -162,7 +274,7 @@ html.dark .editorial-grain {
   scrollbar-width: none;
 }
 
-/* Thin minimalist scrollbar inspired by editorial design */
+/* Thin minimalist scrollbar */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;

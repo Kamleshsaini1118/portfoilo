@@ -7,8 +7,8 @@ const BackgroundCanvas = () => {
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
+    stiffness: 220,
+    damping: 32,
     restDelta: 0.001,
   });
 
@@ -25,56 +25,40 @@ const BackgroundCanvas = () => {
     <>
       <div
         aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden contain-strict"
       >
-        {/* 1. HOME — Drafting grid, warm drifting orbs, rotating compass ring & accent dots */}
+        {/* 1. HOME — Drafting grid, GPU soft radial orbs (NO CSS filter:blur!), slow rotating compass ring & dots */}
         {isHome && (
           <>
             <div className="absolute inset-0 editorial-grid-bg" />
 
-            <motion.div
-              animate={{
-                x: [0, 60, -30, 0],
-                y: [0, -40, 50, 0],
-                scale: [1, 1.12, 0.96, 1],
-              }}
-              transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-32 -left-24 w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] rounded-full blur-[110px]"
+            <div
+              className="ambient-orb ambient-orb-1 -top-40 -left-32 w-[520px] h-[520px] sm:w-[680px] sm:h-[680px]"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(255, 93, 31, 0.16) 0%, rgba(255, 93, 31, 0) 70%)",
+                  "radial-gradient(circle, rgba(255, 93, 31, 0.14) 0%, rgba(255, 93, 31, 0.05) 35%, rgba(255, 93, 31, 0) 68%)",
               }}
             />
 
-            <motion.div
-              animate={{
-                x: [0, -55, 35, 0],
-                y: [0, 55, -35, 0],
-                scale: [1, 0.94, 1.1, 1],
-              }}
-              transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-[28%] -right-32 w-[380px] h-[380px] sm:w-[520px] sm:h-[520px] rounded-full blur-[120px]"
+            <div
+              className="ambient-orb ambient-orb-2 top-[22%] -right-40 w-[480px] h-[480px] sm:w-[640px] sm:h-[640px]"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(245, 180, 140, 0.22) 0%, rgba(245, 180, 140, 0) 70%)",
+                  "radial-gradient(circle, rgba(245, 180, 140, 0.2) 0%, rgba(245, 180, 140, 0.06) 38%, rgba(245, 180, 140, 0) 70%)",
               }}
             />
 
-            <motion.div
-              animate={{ x: [0, 40, -50, 0], y: [0, -30, 40, 0] }}
-              transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-[10%] left-[25%] w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full blur-[120px]"
+            <div
+              className="ambient-orb ambient-orb-3 bottom-[4%] left-[20%] w-[440px] h-[440px] sm:w-[580px] sm:h-[580px]"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(255, 93, 31, 0.1) 0%, rgba(255, 93, 31, 0) 70%)",
+                  "radial-gradient(circle, rgba(255, 93, 31, 0.09) 0%, rgba(255, 93, 31, 0.03) 40%, rgba(255, 93, 31, 0) 70%)",
               }}
             />
 
-            <motion.svg
+            <svg
               viewBox="0 0 400 400"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 85, repeat: Infinity, ease: "linear" }}
-              className="hidden md:block absolute -top-24 -right-24 w-[520px] h-[520px] opacity-[0.09]"
+              className="hidden md:block absolute -top-24 -right-24 w-[520px] h-[520px] opacity-[0.09] ambient-spin-slow"
               style={{ color: "var(--ink)" }}
             >
               <circle cx="200" cy="200" r="180" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 10" />
@@ -82,25 +66,24 @@ const BackgroundCanvas = () => {
               <circle cx="200" cy="200" r="90" fill="none" stroke="#ff5d1f" strokeWidth="0.8" strokeDasharray="2 6" />
               <line x1="200" y1="8" x2="200" y2="392" stroke="currentColor" strokeWidth="0.5" />
               <line x1="8" y1="200" x2="392" y2="200" stroke="currentColor" strokeWidth="0.5" />
-            </motion.svg>
+            </svg>
 
             {[
-              { top: "18%", left: "12%", size: 6, dur: 7, delay: 0 },
-              { top: "64%", left: "8%", size: 4, dur: 9, delay: 1.2 },
-              { top: "42%", left: "48%", size: 5, dur: 8, delay: 0.6 },
-              { top: "74%", left: "84%", size: 6, dur: 10, delay: 0.4 },
-              { top: "24%", left: "72%", size: 4, dur: 7.5, delay: 1.8 },
+              { top: "18%", left: "12%", size: 6, delay: "0s" },
+              { top: "64%", left: "8%", size: 4, delay: "1.2s" },
+              { top: "42%", left: "48%", size: 5, delay: "0.6s" },
+              { top: "74%", left: "84%", size: 6, delay: "0.4s" },
+              { top: "24%", left: "72%", size: 4, delay: "1.8s" },
             ].map((dot, i) => (
-              <motion.span
+              <span
                 key={i}
-                animate={{ y: [0, -18, 0], opacity: [0.22, 0.55, 0.22] }}
-                transition={{ duration: dot.dur, delay: dot.delay, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute rounded-full"
+                className="absolute rounded-full ambient-float-dot"
                 style={{
                   top: dot.top,
                   left: dot.left,
                   width: dot.size,
                   height: dot.size,
+                  animationDelay: dot.delay,
                   backgroundColor: i % 2 === 0 ? "var(--accent)" : "var(--ink-subtle)",
                 }}
               />
@@ -108,53 +91,41 @@ const BackgroundCanvas = () => {
           </>
         )}
 
-        {/* 2. WORK / PROJECTS — Blueprint dot-matrix, slow scan line & floating wireframe blocks */}
+        {/* 2. WORK / PROJECTS — Blueprint dot-matrix, GPU scan line & floating wireframe blocks */}
         {isWork && (
           <>
             <div className="absolute inset-0 editorial-dots-bg" />
 
-            <motion.div
-              animate={{ x: [0, -45, 25, 0], y: [0, 35, -25, 0] }}
-              transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-20 right-[10%] w-[440px] h-[440px] rounded-full blur-[120px]"
+            <div
+              className="ambient-orb ambient-orb-2 -top-28 right-[8%] w-[520px] h-[520px]"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(255, 93, 31, 0.13) 0%, rgba(255, 93, 31, 0) 70%)",
+                  "radial-gradient(circle, rgba(255, 93, 31, 0.12) 0%, rgba(255, 93, 31, 0.04) 40%, rgba(255, 93, 31, 0) 70%)",
               }}
             />
 
-            <motion.div
-              animate={{ x: [0, 50, -30, 0], y: [0, -40, 20, 0] }}
-              transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-[5%] -left-24 w-[400px] h-[400px] rounded-full blur-[120px]"
+            <div
+              className="ambient-orb ambient-orb-1 bottom-0 -left-32 w-[480px] h-[480px]"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(245, 180, 140, 0.16) 0%, rgba(245, 180, 140, 0) 70%)",
+                  "radial-gradient(circle, rgba(245, 180, 140, 0.15) 0%, rgba(245, 180, 140, 0.04) 42%, rgba(245, 180, 140, 0) 70%)",
               }}
             />
 
-            {/* Slow subtle blueprint horizontal scanline */}
-            <motion.div
-              animate={{ y: ["-10vh", "110vh"] }}
-              transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
-              className="absolute left-0 right-0 h-[1px]"
+            <div
+              className="absolute left-0 right-0 h-[1px] ambient-scanline"
               style={{
                 background:
-                  "linear-gradient(90deg, transparent 0%, rgba(255, 93, 31, 0.25) 50%, transparent 100%)",
+                  "linear-gradient(90deg, transparent 0%, rgba(255, 93, 31, 0.28) 50%, transparent 100%)",
               }}
             />
 
-            {/* Floating architectural wireframe squares */}
-            <motion.div
-              animate={{ y: [0, -24, 0], rotate: [12, 20, 12] }}
-              transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-              className="hidden md:block absolute top-[22%] right-[6%] w-40 h-40 rounded-2xl opacity-[0.1]"
+            <div
+              className="hidden md:block absolute top-[22%] right-[6%] w-40 h-40 rounded-2xl opacity-[0.1] ambient-float-card"
               style={{ border: "1px solid var(--ink)" }}
             />
-            <motion.div
-              animate={{ y: [0, 22, 0], rotate: [-8, -16, -8] }}
-              transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}
-              className="hidden md:block absolute bottom-[22%] left-[5%] w-28 h-28 rounded-xl opacity-[0.16]"
+            <div
+              className="hidden md:block absolute bottom-[22%] left-[5%] w-28 h-28 rounded-xl opacity-[0.16] ambient-float-card-alt"
               style={{ border: "1px dashed var(--accent)" }}
             />
           </>
@@ -165,39 +136,32 @@ const BackgroundCanvas = () => {
           <>
             <div className="absolute inset-0 editorial-grid-bg opacity-60" />
 
-            <motion.div
-              animate={{ x: [0, 35, -25, 0], y: [0, 30, -30, 0] }}
-              transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-[10%] -left-24 w-[460px] h-[460px] rounded-full blur-[125px]"
+            <div
+              className="ambient-orb ambient-orb-1 top-[8%] -left-32 w-[560px] h-[560px]"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(245, 180, 140, 0.22) 0%, rgba(245, 180, 140, 0) 70%)",
+                  "radial-gradient(circle, rgba(245, 180, 140, 0.18) 0%, rgba(245, 180, 140, 0.06) 40%, rgba(245, 180, 140, 0) 70%)",
               }}
             />
 
-            <motion.div
-              animate={{ x: [0, -40, 20, 0], y: [0, -30, 35, 0] }}
-              transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-[15%] -right-24 w-[420px] h-[420px] rounded-full blur-[125px]"
+            <div
+              className="ambient-orb ambient-orb-2 bottom-[10%] -right-32 w-[520px] h-[520px]"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(255, 93, 31, 0.12) 0%, rgba(255, 93, 31, 0) 70%)",
+                  "radial-gradient(circle, rgba(255, 93, 31, 0.1) 0%, rgba(255, 93, 31, 0.03) 42%, rgba(255, 93, 31, 0) 70%)",
               }}
             />
 
-            {/* Gentle breathing editorial contour curves */}
-            <motion.svg
+            <svg
               viewBox="0 0 600 600"
-              animate={{ rotate: [-6, 6, -6], scale: [1, 1.04, 1] }}
-              transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
-              className="hidden md:block absolute -bottom-32 -right-32 w-[620px] h-[620px] opacity-[0.09]"
+              className="hidden md:block absolute -bottom-32 -right-32 w-[620px] h-[620px] opacity-[0.09] ambient-breathe"
               style={{ color: "var(--ink)" }}
             >
               <ellipse cx="300" cy="300" rx="260" ry="150" fill="none" stroke="currentColor" strokeWidth="0.8" />
               <ellipse cx="300" cy="300" rx="210" ry="118" fill="none" stroke="#ff5d1f" strokeWidth="0.8" strokeDasharray="6 8" />
               <ellipse cx="300" cy="300" rx="160" ry="88" fill="none" stroke="currentColor" strokeWidth="0.6" />
               <ellipse cx="300" cy="300" rx="105" ry="56" fill="none" stroke="currentColor" strokeWidth="0.6" />
-            </motion.svg>
+            </svg>
           </>
         )}
 
@@ -206,49 +170,35 @@ const BackgroundCanvas = () => {
           <>
             <div className="absolute inset-0 editorial-dots-bg opacity-80" />
 
-            <motion.div
-              animate={{ scale: [1, 1.15, 1], opacity: [0.8, 1, 0.8] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-[25%] left-[15%] w-[460px] h-[460px] rounded-full blur-[125px]"
+            <div
+              className="ambient-orb ambient-orb-3 top-[22%] left-[12%] w-[520px] h-[520px]"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(255, 93, 31, 0.14) 0%, rgba(255, 93, 31, 0) 70%)",
+                  "radial-gradient(circle, rgba(255, 93, 31, 0.12) 0%, rgba(255, 93, 31, 0.04) 40%, rgba(255, 93, 31, 0) 70%)",
               }}
             />
 
-            {/* Expanding concentric signal pulse rings */}
             {[0, 2.5, 5].map((delay) => (
-              <motion.div
+              <span
                 key={delay}
-                initial={{ scale: 0.3, opacity: 0.32 }}
-                animate={{ scale: 2.2, opacity: 0 }}
-                transition={{
-                  duration: 7.5,
-                  delay,
-                  repeat: Infinity,
-                  ease: "easeOut",
+                className="hidden sm:block absolute bottom-[12%] left-[10%] w-64 h-64 rounded-full ambient-pulse-ring"
+                style={{
+                  border: "1px solid var(--accent)",
+                  animationDelay: `${delay}s`,
                 }}
-                className="hidden sm:block absolute bottom-[12%] left-[10%] w-64 h-64 rounded-full"
-                style={{ border: "1px solid var(--accent)" }}
               />
             ))}
 
-            {/* Right subtle rotating orbital arc */}
-            <motion.svg
+            <svg
               viewBox="0 0 360 360"
-              animate={{ rotate: -360 }}
-              transition={{ duration: 70, repeat: Infinity, ease: "linear" }}
-              className="hidden lg:block absolute top-12 -right-28 w-[420px] h-[420px] opacity-[0.09]"
+              className="hidden lg:block absolute top-12 -right-28 w-[420px] h-[420px] opacity-[0.09] ambient-spin-reverse"
               style={{ color: "var(--ink)" }}
             >
               <circle cx="180" cy="180" r="150" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 12" />
               <circle cx="180" cy="180" r="105" fill="none" stroke="#ff5d1f" strokeWidth="0.8" strokeDasharray="80 280" />
-            </motion.svg>
+            </svg>
           </>
         )}
-
-        {/* Fine Tactile Film Grain Overlay on Every Page */}
-        <div className="absolute inset-0 editorial-grain" />
       </div>
 
       {/* Minimal Editorial Scroll Progress Line */}
@@ -258,7 +208,7 @@ const BackgroundCanvas = () => {
           style={{ backgroundColor: "var(--border-strong)" }}
         >
           <motion.div
-            className="h-full origin-left"
+            className="h-full origin-left will-change-transform"
             style={{ scaleX, backgroundColor: "var(--accent)" }}
           />
         </div>

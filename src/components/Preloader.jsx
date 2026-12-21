@@ -45,7 +45,7 @@ const Preloader = ({ onFinish }) => {
           initial={{ y: 0 }}
           exit={{ y: "-115%" }}
           transition={{ duration: 0.95, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] bg-[#000000] flex flex-col items-center justify-center select-none pointer-events-auto"
+          className="fixed inset-0 z-[100] bg-[#000000] flex flex-col items-center justify-center select-none pointer-events-auto will-change-transform"
         >
           {/* Corner counter */}
           <span className="absolute top-6 right-6 sm:top-8 sm:right-10 font-mono-tech text-xs tracking-widest text-[#fee9ce]/50">

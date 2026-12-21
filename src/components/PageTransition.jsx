@@ -49,7 +49,7 @@ const PageTransition = ({ theme = "light" }) => {
           animate={{ y: "0%" }}
           exit={{ y: "-115%" }}
           transition={{ duration: 0.48, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[90] flex items-center justify-center pointer-events-none select-none"
+          className="fixed inset-0 z-[90] flex items-center justify-center pointer-events-none select-none will-change-transform"
           style={{ backgroundColor: bgColor }}
         >
           {/* Top curved leading edge */}

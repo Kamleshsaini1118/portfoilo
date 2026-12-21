@@ -34,8 +34,6 @@ const Navbar = ({ theme, toggleTheme }) => {
       className="fixed top-0 left-0 w-full z-50 transition-all duration-300"
       style={{
         backgroundColor: scrolled ? "var(--nav-bg)" : "transparent",
-        backdropFilter: scrolled ? "blur(10px)" : "none",
-        WebkitBackdropFilter: scrolled ? "blur(10px)" : "none",
         borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
       }}
     >
