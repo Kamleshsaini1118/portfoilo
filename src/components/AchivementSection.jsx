@@ -1,63 +1,111 @@
 import React from "react";
+import { FaExternalLinkAlt } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 const AchivementSection = () => {
   const achievements = [
     {
-      desc: "Earned a JavaScript (Basics) Certificate from HackerRank, demonstrating strong understanding of core JavaScript concepts and problem-solving skills.",
-      links: [{ name: "HackerRanker Certificate", url: "https://www.hackerrank.com/certificates/6f3923b29d64" }],
+      index: "01",
+      title: "Oracle Cloud Data Science Professional 2025",
+      category: "Certification",
+      desc: "Earned Oracle Cloud Infrastructure (OCI) 2025 Data Science Professional Certification alongside C++ credentials.",
+      url: "https://drive.google.com/drive/u/0/folders/1MjofasEjtJpmvH4H1A7FgEUc-sLFrF8O",
+      linkLabel: "View Certificates",
     },
     {
-      desc: "Solved 150+ coding problems across platforms like LeetCode, GeeksforGeeks, and CodeStudio, strengthening problem-solving and algorithmic skills.",
-      links: [{ name: "LeetCode", url: "https://leetcode.com/u/Kamlesh_7418/" }],
+      index: "02",
+      title: "150+ Data Structures & Algorithms Solved",
+      category: "Problem Solving",
+      desc: "Solved 150+ algorithmic problems across LeetCode, GeeksforGeeks, and CodeStudio in C++ and JavaScript.",
+      url: "https://leetcode.com/u/Kamlesh_7418/",
+      linkLabel: "LeetCode Profile",
     },
     {
-      desc: "Preparing for frontend interviews on NamasteDev platform to strengthen JavaScript and React skills.",
-      links: [{ name: "NamasteDev", url: "https://namastedev.com/kamleshsaini1345" }],
+      index: "03",
+      title: "HackerRank JavaScript (Basics) Certificate",
+      category: "Certification",
+      desc: "Verified proficiency in core JavaScript fundamentals, async operations, scope, closures, and problem-solving.",
+      url: "https://www.hackerrank.com/certificates/6f3923b29d64",
+      linkLabel: "Verify Certificate",
     },
     {
-      desc: "Earned Oracle Cloud Infrastructure 2025 Certified Data Science Professional certification, along with other certifications including C++ (available in my drive).",
-      links: [{ name: "Certificate", url: "https://drive.google.com/drive/u/0/folders/1MjofasEjtJpmvH4H1A7FgEUc-sLFrF8O" }],
+      index: "04",
+      title: "Frontend Mastery Training — NamasteDev",
+      category: "Advanced Skills",
+      desc: "Deep dive into React internals, JavaScript engine execution, web performance, and machine coding.",
+      url: "https://namastedev.com/kamleshsaini1345",
+      linkLabel: "NamasteDev Profile",
     },
   ];
 
   return (
-    <div className="text-white flex flex-col items-center justify-center py-14 font-thin">
-      {/* Heading */}
-      <h1 className="text-3xl md:text-5xl font-thin flex items-center gap-2 bg-gradient-to-r from-white to-green-400 bg-clip-text text-transparent">
-        Achievements
-      </h1>
-      <p className="text-gray-400 mt-2 text-center text-sm md:text-base">
-        Here are some of my achievements ...
-      </p>
-
-      {/* Cards */}
-      <div className="mt-8 grid grid-cols-2 md:grid-cols-2 gap-4 max-w-7xl px-4">
-        {achievements.map((ach, index) => (
-          <div
-            key={index}
-            className="bg-zinc-900/50 hover:border-green-400/50 transition-all duration-300 rounded-lg p-4 sm:p-6 shadow-lg hover:shadow-green-400/20"
+    <section className="py-12 sm:py-16 editorial-border-t">
+      <div className="mb-10 flex items-baseline justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <span
+            className="font-display text-lg font-medium"
+            style={{ color: "var(--accent)" }}
           >
-            {/* Description */}
-            <p className="text-zinc-500 text-sm md:text-base">{ach.desc}</p>
+            04/
+          </span>
+          <h2
+            className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-tight"
+            style={{ color: "var(--ink)" }}
+          >
+            Recognitions
+          </h2>
+        </div>
+        <span
+          className="text-xs font-mono-tech uppercase tracking-wider"
+          style={{ color: "var(--ink-muted)" }}
+        >
+          Credentials &amp; Milestones
+        </span>
+      </div>
 
-            {/* Links */}
-            <div className="mt-3 sm:mt-4 flex gap-2 sm:gap-4 flex-wrap">
-              {ach.links.map((link, i) => (
-                <a
-                  key={i}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-green-500 hover:text-green-300 font-medium transition-colors text-xs sm:text-sm md:text-base"
-                >
-                  {link.name}
-                </a>
-              ))}
+      <div className="divide-y" style={{ borderColor: "var(--border)" }}>
+        {achievements.map((ach, idx) => (
+          <motion.div
+            key={ach.index}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: idx * 0.05 }}
+            className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
+            style={{ borderColor: "var(--border)" }}
+          >
+            <div className="md:col-span-2 flex items-center gap-3 text-xs font-mono-tech uppercase">
+              <span style={{ color: "var(--accent)" }}>{ach.index}</span>
+              <span style={{ color: "var(--ink-subtle)" }}>{ach.category}</span>
             </div>
-          </div>
+
+            <div className="md:col-span-7 space-y-1.5">
+              <h3
+                className="font-display text-xl sm:text-2xl font-semibold tracking-tight"
+                style={{ color: "var(--ink)" }}
+              >
+                {ach.title}
+              </h3>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                {ach.desc}
+              </p>
+            </div>
+
+            <div className="md:col-span-3 md:text-right">
+              <a
+                href={ach.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider hover:text-[#ff5d1f] transition-colors"
+                style={{ color: "var(--ink)" }}
+              >
+                {ach.linkLabel} <FaExternalLinkAlt size={10} />
+              </a>
+            </div>
+          </motion.div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

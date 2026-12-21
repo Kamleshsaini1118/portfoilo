@@ -1,91 +1,95 @@
 import React from "react";
-import { FaReact, FaDatabase, FaServer, FaCode, FaSearchengin } from "react-icons/fa";
+import { motion } from "framer-motion";
 
-const TechSection = () => {
-  const boxes = [
+const TechSection = ({ showTitle = true }) => {
+  const capabilities = [
     {
-      title: "Welcome to My Tech Skills",
-      desc: "This section showcases my core technical skills and knowledge areas across development and optimization.",
-      customStyle: true,
-      icon: <FaCode size={30} className="mb-4 text-green-400" />,
+      group: "FRONTEND & DESKTOP",
+      items: "React.js · Angular · Next.js · TypeScript · Tailwind CSS · Windows Forms",
+      note: "Role-based enterprise portals, LMS dashboards, responsive UI & desktop ops apps.",
     },
     {
-      title: "Languages",
-      desc: "C++, Python",
-      icon: <FaCode size={30} className="mb-4 text-blue-400" />,
+      group: "BACKEND & APIs",
+      items: "Node.js · Express.js · GraphQL · REST APIs · JWT Auth · Webhooks",
+      note: "Modular microservices, admin panels, reducing over-fetching.",
     },
     {
-      title: "Frontend Development",
-      desc: "HTML & CSS, JavaScript, React.js, Tailwind CSS",
-      icon: <FaReact size={30} className="mb-4 text-cyan-400" />,
+      group: "DATABASES",
+      items: "MSSQL (Stored Procedures) · PostgreSQL · MySQL · MongoDB",
+      note: "Production SPs, CRUD operations & 55+ table MySQL → PostgreSQL migrations.",
     },
     {
-      title: "Backend Development",
-      desc: "Node.js & Express.js for building APIs and server-side logic efficiently.",
-      icon: <FaServer size={30} className="mb-4 text-orange-400" />,
+      group: "LANGUAGES & CS",
+      items: "JavaScript (ES6+) · TypeScript · C++ · Python",
+      note: "Data Structures & Algorithms (150+ solved across LeetCode & GFG).",
     },
     {
-      title: "Database",
-      desc: "SQL (MySQL) for relational data, NoSQL (MongoDB) for flexible schema design.",
-      icon: <FaDatabase size={30} className="mb-4 text-yellow-400" />,
-    },
-    {
-      title: "SEO Optimization",
-      desc: "Optimizing websites for search engines to improve visibility and traffic.",
-      icon: <FaSearchengin size={30} className="mb-4 text-pink-400" />,
+      group: "AUTOMATION & TOOLS",
+      items: "n8n · Puppeteer · Git · Postman · Vercel",
+      note: "Headless scraping, workflow automation, API testing & deployments.",
     },
   ];
 
   return (
-    <div className="w-full py-20 bg-black text-white font-thin">
-      <div className="w-full mx-auto px-4">
-        {/* Heading */}
-        <h2 className="text-4xl sm:text-5xl  text-center md:py-2 mb-8 md:mb-20 bg-gradient-to-r from-white to-green-400 bg-clip-text text-transparent">
-          Technologies & Skills ⚡
-        </h2>
-
-        {/* Grid: 2 rows x 3 columns */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 ">
-          {boxes.map((box, index) => (
-            <div
-              key={index}
-              className={`group p-6 sm:p-8 transition-transform duration-300 flex flex-col justify-center items-center 
-                ${
-                  box.customStyle
-                    ? "h-60 md:h-60 border-2 border-zinc-900/50 shadow-xl rounded-lg"
-                    : "h-60 bg-zinc-900/50 border-2 border-zinc-900/50 shadow-lg rounded-lg"
-                }
-                active:-translate-y-2 focus:-translate-y-2
-                hover:-translate-y-2 group-hover:shadow-lg
-                ${
-                  box.customStyle
-                    ? "hover:shadow-purple-500/40 group-hover:shadow-purple-500/40"
-                    : "hover:shadow-green-400/30 group-hover:shadow-green-400/30"
-                }
-              `}
+    <section className="py-12 sm:py-16 editorial-border-t">
+      {showTitle && (
+        <div className="mb-10 flex items-baseline justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span
+              className="font-display text-lg font-medium"
+              style={{ color: "var(--accent)" }}
             >
-              {/* Icon */}
-              {box.icon && box.icon}
-
-              <h3
-                className={`text-center font-semibold mb-2 ${
-                  box.customStyle ? "text-lg md:text-2xl" : "text-lg md:text-2xl"
-                }`}
-              >
-                {box.title}
-              </h3>
-              <p
-                className={`text-center ${
-                  box.customStyle ? "text-zinc-500 text-xs md:text-base" : "text-zinc-500 text-xs md:text-base"
-                }`}
-              >
-                {box.desc}
-              </p>
-            </div>
-          ))}
+              03/
+            </span>
+            <h2
+              className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-tight"
+              style={{ color: "var(--ink)" }}
+            >
+              Capabilities
+            </h2>
+          </div>
+          <span
+            className="text-xs font-mono-tech uppercase tracking-wider"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            Production Stack
+          </span>
         </div>
+      )}
+
+      <div className="divide-y" style={{ borderColor: "var(--border)" }}>
+        {capabilities.map((cap, idx) => (
+          <motion.div
+            key={cap.group}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: idx * 0.05 }}
+            className="py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline"
+            style={{ borderColor: "var(--border)" }}
+          >
+            <h3
+              className="md:col-span-3 font-mono-tech text-xs font-semibold uppercase tracking-widest"
+              style={{ color: "var(--accent)" }}
+            >
+              {cap.group}
+            </h3>
+            <p
+              className="md:col-span-5 font-display text-base sm:text-lg font-medium"
+              style={{ color: "var(--ink)" }}
+            >
+              {cap.items}
+            </p>
+            <p
+              className="md:col-span-4 text-sm leading-relaxed"
+              style={{ color: "var(--ink-muted)" }}
+            >
+              {cap.note}
+            </p>
+          </motion.div>
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
 

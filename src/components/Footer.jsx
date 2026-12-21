@@ -1,162 +1,123 @@
-// import React from "react";
-// import { FaArrowUp } from "react-icons/fa";
-
-// const Footer = () => {
-//   // Smooth scroll to top
-//   const scrollToTop = () => {
-//     window.scrollTo({ top: 0, behavior: "smooth" });
-//   };
-
-//   return (
-//     <footer className="relative bg-zinc-900/50 text-white py-7 px-4 sm:px-8 md:px-20 flex flex-col items-start font-thin">
-//       {/* Back to Top (top-right corner) */}
-//       <button
-//         onClick={scrollToTop}
-//         className="absolute top-6 right-6 sm:top-10 sm:right-10 flex items-center gap-2 sm:gap-3 text-gray-300 hover:text-green-400 transition"
-//       >
-//         <p className="hidden sm:block text-gray-400 text-sm">Back to top</p>
-//         <span className="p-2 sm:p-3 bg-green-400 text-black rounded-full">
-//           <FaArrowUp size={20}  />
-//         </span>
-//       </button>
-
-//       {/* Heading */}
-//       <p className="text-gray-400 text-xs sm:text-sm uppercase tracking-wide mt-10 sm:mt-16 text-center">
-//         Have a project in mind?
-//       </p>
-
-//       {/* Big text */}
-//       <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[160px] xl:text-[200px] font-thin bg-gradient-to-r from-green-400 to-white bg-clip-text text-transparent opacity-18 text-center sm:text-center mt-2">
-//         LET’S TALK
-//       </h1>
-
-//       {/* Bottom Section */}
-//       <div className="mt-12 w-full flex flex-col md:flex-row items-center justify-between gap-8 md:gap-0 text-xs sm:text-sm text-gray-400">
-//         {/* Social Links Left Bottom */}
-//         <div className="flex flex-wrap justify-center md:justify-start gap-3 sm:gap-6">
-//           <a
-//             href="https://github.com/"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//             className="px-5 sm:px-6 py-2 bg-zinc-900/50 border border-white/20 rounded-full hover:bg-green-400 hover:text-black transition-all text-xs sm:text-sm"
-//           >
-//             GitHub
-//           </a>
-//           <a
-//             href="https://linkedin.com/"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//             className="px-5 sm:px-6 py-2 bg-zinc-900/50 border border-white/20 rounded-full hover:bg-green-400 hover:text-black transition-all text-xs sm:text-sm"
-//           >
-//             LinkedIn
-//           </a>
-//           <a
-//             href="https://twitter.com/"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//             className="px-5 sm:px-6 py-2 bg-zinc-900/50 border border-white/20 rounded-full hover:bg-green-400 hover:text-black transition-all text-xs sm:text-sm"
-//           >
-//             Twitter
-//           </a>
-//         </div>
-
-//         {/* Credits Right Bottom */}
-//         <div className="text-center md:text-right leading-relaxed">
-//           <p>
-//             Developed & Designed by{" "}
-//             <span className="text-green-400">Kamlesh Saini</span>
-//           </p>
-//           <p>
-//             Built with <span className="text-green-400">ReactJS</span> &{" "}
-//             <span className="text-green-400">TailwindCSS</span>. Hosted on{" "}
-//             <span className="text-green-400">Vercel</span>.
-//           </p>
-//         </div>
-//       </div>
-//     </footer>
-//   );
-// };
-
-// export default Footer;
-
-import React from "react";
-import { FaArrowUp, FaGithub, FaLinkedin } from "react-icons/fa";
-import { SiLeetcode } from "react-icons/si";
+import React, { useState } from "react";
+import { FaArrowUp, FaCheck } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
-  // Smooth scroll to top
+  const [copied, setCopied] = useState(false);
+  const email = "Kamleshsaini1345@gmail.com";
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="relative bg-zinc-900/50 text-white py-7 px-4 sm:px-8 md:px-20 flex flex-col font-thin">
-      {/* Back to Top (top-right corner) */}
-      <button
-        onClick={scrollToTop}
-        className="absolute top-6 right-6 sm:top-10 sm:right-10 flex items-center gap-2 sm:gap-3 text-gray-300 hover:text-green-400 transition"
-      >
-        <p className="hidden sm:block text-gray-400 text-sm">Back to top</p>
-        <span className="p-2 sm:p-3 bg-green-400 text-black rounded-full">
-          <FaArrowUp size={20} />
-        </span>
-      </button>
-
-      {/* Heading */}
-      <p className="text-gray-400 text-xs sm:text-sm uppercase tracking-wide mt-10 sm:mt-16 text-center w-full">
-        Have a project in mind?
-      </p>
-
-      {/* Big text */}
-      <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[160px] xl:text-[200px] font-thin bg-gradient-to-r from-green-400 to-white bg-clip-text text-transparent opacity-20 text-center w-full mt-2">
-        LET’S TALK
-      </h1>
-
-      {/* Bottom Section */}
-      <div className="mt-12 w-full flex flex-col md:flex-row items-center justify-between gap-8 md:gap-0 text-xs sm:text-sm text-gray-400">
-        {/* Social Links Left Bottom */}
-        <div className="flex flex-wrap justify-center md:justify-start gap-3 sm:gap-6">
+    <footer className="relative bg-[#0a0a0a] text-[#fee9ce] pt-20 sm:pt-28 pb-12 px-5 sm:px-8 md:px-12 lg:px-16 overflow-hidden">
+      {/* Top Meta Row */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/15 text-xs sm:text-sm font-medium text-white/75">
+        <div className="flex flex-wrap items-center gap-6">
+          <a
+            href={`mailto:${email}`}
+            className="hover:text-white transition-colors"
+          >
+            {email}
+          </a>
           <a
             href="https://github.com/Kamleshsaini1118"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 sm:px-6 py-2 flex gap-2 bg-zinc-900/50 border border-white/20 rounded-full hover:bg-green-400 hover:text-black transition-all text-xs sm:text-sm"
+            className="hover:text-white transition-colors"
           >
-            <FaGithub className="mt-1"/>
-            GitHub
+            Github ↗
           </a>
           <a
             href="https://www.linkedin.com/in/kamlesh-saini-a44268259/"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 sm:px-6 py-2 flex gap-2 bg-zinc-900/50 border border-white/20 rounded-full hover:bg-green-400 hover:text-black transition-all text-xs sm:text-sm"
+            className="hover:text-white transition-colors"
           >
-            <FaLinkedin className="mt-1"/>
-            LinkedIn
+            LinkedIn ↗
           </a>
           <a
             href="https://leetcode.com/u/Kamlesh_7418/"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 sm:px-6 py-2 flex gap-2 bg-zinc-900/50 border border-white/20 rounded-full hover:bg-green-400 hover:text-black transition-all text-xs sm:text-sm"
+            className="hover:text-white transition-colors"
           >
-            <SiLeetcode className="mt-1"/>
-            LeetCode
+            LeetCode ↗
           </a>
         </div>
 
-        {/* Credits Right Bottom */}
-        <div className="text-center md:text-right leading-relaxed">
-          <p>
-            Developed & Designed by{" "}
-            <span className="text-green-400">Kamlesh Saini</span>
-          </p>
-          <p>
-            Built with <span className="text-green-400">ReactJS</span> &{" "}
-            <span className="text-green-400">TailwindCSS</span>. Hosted on{" "}
-            <span className="text-green-400">Vercel</span>.
-          </p>
+        <button
+          onClick={scrollToTop}
+          className="inline-flex items-center gap-2 text-white/75 hover:text-[#ff5d1f] transition-colors cursor-pointer"
+        >
+          Back to top <FaArrowUp size={11} />
+        </button>
+      </div>
+
+      {/* Massive Condensed Headline */}
+      <div className="py-10 sm:py-14">
+        <h2 className="font-condensed font-bold uppercase leading-[0.86] tracking-tight text-[clamp(3.6rem,14vw,13.5rem)] select-none">
+          Let<span className="text-[#ff5d1f]">’</span>s have a chat
+        </h2>
+      </div>
+
+      {/* Action Pills Row */}
+      <div className="flex flex-wrap items-center gap-3 pb-16 border-b border-white/15">
+        <button
+          onClick={copyEmail}
+          className="px-6 sm:px-8 py-4 rounded-full bg-[#1c1d20] border border-white/20 text-white text-sm font-medium hover:bg-white hover:text-[#0a0a0a] transition-colors inline-flex items-center gap-2 cursor-pointer"
+        >
+          {copied ? (
+            <>
+              <FaCheck size={12} className="text-[#ff5d1f]" /> Email copied
+            </>
+          ) : (
+            email
+          )}
+        </button>
+
+        <Link
+          to="/contact"
+          className="px-6 sm:px-8 py-4 rounded-full bg-[#ff5d1f] text-white text-sm font-semibold hover:bg-[#e44d13] transition-colors"
+        >
+          Start a conversation →
+        </Link>
+
+        <a
+          href="https://drive.google.com/file/d/1wn7ovou4RhewmiWV5CVb0Lx_XMTiRioK/view?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-6 sm:px-8 py-4 rounded-full bg-transparent border border-white/20 text-white text-sm font-medium hover:border-white transition-colors"
+        >
+          Resume ↗
+        </a>
+      </div>
+
+      {/* Bottom Copyright Row */}
+      <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/50">
+        <span>© 2026 Kamlesh Saini · Portfolio</span>
+        <div className="flex items-center gap-6">
+          <Link to="/" className="hover:text-white transition-colors">
+            Home
+          </Link>
+          <Link to="/work" className="hover:text-white transition-colors">
+            Work
+          </Link>
+          <Link to="/about" className="hover:text-white transition-colors">
+            About
+          </Link>
+          <Link to="/contact" className="hover:text-white transition-colors">
+            Contact
+          </Link>
         </div>
+        <span>Design &amp; code by Kamlesh</span>
       </div>
     </footer>
   );

@@ -1,94 +1,142 @@
-import React from "react";
+import React, { useState } from "react";
 import CountUp from "react-countup";
+import { motion } from "framer-motion";
 
 const AboutSection = () => {
+  const [imgError, setImgError] = useState(false);
+
+  const stats = [
+    { value: 20, suffix: "+", label: "Projects Built" },
+    { value: 150, suffix: "+", label: "DSA Solved" },
+    { value: 55, suffix: "+", label: "Tables Migrated" },
+  ];
+
   return (
-    <div className="text-white flex flex-col">
-      {/* main wrapper */}
-      <div className="w-full min-h-screen flex flex-col md:flex-row">
-        {/* image section */}
-        <div className="w-full md:w-1/2 h-[300px] md:h-auto flex justify-center items-center p-4">
-          <div className=" h-80 md:w-80 md:h-[600px] lg:w-96 lg:h-[700px] rounded-full overflow-hidden shadow-lg">
-            <img
-              src="/dp.jpg"
-              alt="profile"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-
-        {/* detail section */}
-        <div className="w-full md:w-1/2 flex flex-col justify-start items-start p-6 sm:p-10 gap-6">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light bg-gradient-to-r from-white to-green-400 bg-clip-text text-transparent">
-            About Me⚡
+    <section className="py-8 sm:py-12">
+      {/* Header */}
+      <div className="pb-10 editorial-border-b flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <span
+            className="font-mono-tech text-xs uppercase tracking-widest block mb-3"
+            style={{ color: "var(--accent)" }}
+          >
+            01/ Kamlesh Saini
+          </span>
+          <h1
+            className="font-display font-medium uppercase leading-[0.88] tracking-[-0.04em] text-[clamp(3rem,8vw,6.8rem)]"
+            style={{ color: "var(--ink)" }}
+          >
+            Hi There<span style={{ color: "var(--accent)" }}>.</span>
           </h1>
-          <p className="text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed text-zinc-400 font-thin">
-            Hey! I'm <span className="text-white">Kamlesh Saini</span>. <br />
-            I’m a passionate Full Stack Developer with expertise in the MERN
-            stack and modern web technologies. I specialize in building scalable
-            web applications, service-based projects, and dynamic frontends with
-            clean, maintainable code.
-            <br />
-            <br />
-            I graduated from the National Institute of Technology (NIT) Hamirpur
-            in the 2022–2024 batch, with a CGPA of 8.5. My academic foundation,
-            combined with practical project experience, has sharpened my
-            problem-solving skills and ability to deliver efficient, real-world
-            solutions.
-            <br />
-            <br />I enjoy exploring new technologies, solving challenging
-            problems, and continuously growing as a developer. Beyond coding, I
-            love discovering new ideas, watching good series, and spending time
-            with friends. 🚀
-            <br />
-            <br />
-            I’m always eager to learn, adapt, and innovate in the fast-paced
-            tech world. My goal is to build impactful solutions that make a real
-            difference.
+        </div>
+        <p
+          className="text-xs sm:text-sm font-mono-tech uppercase tracking-wider"
+          style={{ color: "var(--ink-muted)" }}
+        >
+          NIT Hamirpur · Batch 2022–2024 · CGPA 8.5
+        </p>
+      </div>
+
+      {/* Main Split */}
+      <div className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="lg:col-span-5"
+        >
+          <div
+            className="aspect-[4/5] max-w-md rounded-2xl overflow-hidden"
+            style={{
+              backgroundColor: "var(--bg-elevated)",
+              border: "1px solid var(--border)",
+            }}
+          >
+            {!imgError ? (
+              <img
+                src="/dp.jpg"
+                alt="Kamlesh Saini"
+                onError={() => setImgError(true)}
+                className="w-full h-full object-cover object-top"
+              />
+            ) : (
+              <div
+                className="w-full h-full flex items-center justify-center font-condensed font-bold text-8xl"
+                style={{ color: "var(--ink)" }}
+              >
+                KS<span style={{ color: "var(--accent)" }}>.</span>
+              </div>
+            )}
+          </div>
+          <p
+            className="mt-3 text-xs font-mono-tech uppercase tracking-wider"
+            style={{ color: "var(--ink-subtle)" }}
+          >
+            — Jaipur, India
           </p>
-        </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="lg:col-span-7 space-y-8"
+        >
+          <p
+            className="font-display text-2xl sm:text-3xl font-medium leading-snug tracking-tight"
+            style={{ color: "var(--ink)" }}
+          >
+            I’m a Full Stack Software Developer focused on building reliable
+            enterprise portals, clean APIs, and fast web interfaces.
+          </p>
+
+          <p
+            className="text-base leading-relaxed"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            I completed my postgraduate degree at the{" "}
+            <strong style={{ color: "var(--ink)" }}>
+              National Institute of Technology (NIT) Hamirpur
+            </strong>{" "}
+            (2022–2024) with an 8.5 CGPA. Over the past year in production, I’ve
+            built multi-role Angular portals, refactored Node.js &amp; Express
+            backends, migrated 55+ MySQL tables to PostgreSQL, and introduced
+            GraphQL endpoints for real-world products.
+          </p>
+
+          <p
+            className="text-base leading-relaxed"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            Outside of work, I sharpen problem-solving in C++ across LeetCode
+            and explore workflow automation with n8n and Puppeteer.
+          </p>
+
+          {/* Clean Hairline Numeric Strip */}
+          <div className="pt-8 editorial-border-t grid grid-cols-3 gap-6">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <p
+                  className="font-display text-4xl sm:text-5xl font-semibold tracking-tight"
+                  style={{ color: "var(--ink)" }}
+                >
+                  <CountUp start={0} end={stat.value} duration={2.2} enableScrollSpy scrollSpyOnce />
+                  <span style={{ color: "var(--accent)" }}>{stat.suffix}</span>
+                </p>
+                <p
+                  className="mt-1 text-xs font-mono-tech uppercase tracking-wider"
+                  style={{ color: "var(--ink-muted)" }}
+                >
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
-
-      {/* counter section */}
-      <div className="w-full bg-zinc-900/50 py-4 sm:py-12 mt-6 rounded-2xl shadow-lg font-thin">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-around items-center text-center divide-y sm:divide-y-0 sm:divide-x divide-zinc-700">
-          
-          {/* Projects */}
-          <div className="flex-1 px-6 py-6">
-            <h2 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-white to-green-400 bg-clip-text text-transparent transition-transform duration-300 hover:scale-110">
-              <CountUp start={0} end={20} duration={4} />+
-            </h2>
-            <p className="text-base sm:text-lg mt-2 text-zinc-400">Projects 🚀</p>
-            <p className="text-xs sm:text-sm md:text-base text-zinc-500 mt-1 px-2">
-              I have successfully completed 20+ projects ranging from personal to client-based work, focusing on modern UI/UX, scalable backend systems, and performance-driven solutions.
-            </p>
-          </div>
-
-          {/* DSA Problems */}
-          <div className="flex-1 px-6 py-6">
-            <h2 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-white to-green-400 bg-clip-text text-transparent transition-transform duration-300 hover:scale-110">
-              <CountUp start={0} end={150} duration={4} />+
-            </h2>
-            <p className="text-base sm:text-lg mt-2 text-zinc-400">DSA Problems 💡</p>
-            <p className="text-xs sm:text-sm md:text-base text-zinc-500 mt-1 px-2">
-              With 150+ problems solved across platforms like LeetCode, CodeStudio, and GFG, I have built a strong foundation in data structures and algorithms.
-            </p>
-          </div>
-
-          {/* Training Experience */}
-          <div className="flex-1 px-6 py-6">
-            <h2 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-white to-green-400 bg-clip-text text-transparent transition-transform duration-300 hover:scale-110">
-              <CountUp start={0} end={6} duration={4} />
-            </h2>
-            <p className="text-base sm:text-lg mt-2 text-zinc-400">Training Experience 🎓</p>
-            <p className="text-xs sm:text-sm md:text-base text-zinc-500 mt-1 px-2">
-              I gained 5–6 months of intensive training experience in full-stack development, where I worked on real-time projects and collaborated in team-based environments.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </div>
+    </section>
   );
 };
 
