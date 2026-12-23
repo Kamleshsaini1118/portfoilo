@@ -84,7 +84,7 @@ const HeroSection = () => {
                 Explore Work <FaArrowRight size={12} />
               </Link>
               <a
-                href="https://drive.google.com/file/d/1wn7ovou4RhewmiWV5CVb0Lx_XMTiRioK/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1K9LYIjx1HSWdOu6dxmbLqM27TkaPZj_A/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 rounded-full text-sm font-medium transition-colors"

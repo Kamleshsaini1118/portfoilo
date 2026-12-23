@@ -91,7 +91,7 @@ const Footer = () => {
         </Link>
 
         <a
-          href="https://drive.google.com/file/d/1wn7ovou4RhewmiWV5CVb0Lx_XMTiRioK/view?usp=drive_link"
+          href="https://drive.google.com/file/d/1K9LYIjx1HSWdOu6dxmbLqM27TkaPZj_A/view?usp=drive_link"
           target="_blank"
           rel="noopener noreferrer"
           className="px-6 sm:px-8 py-4 rounded-full bg-transparent border border-white/20 text-white text-sm font-medium hover:border-white transition-colors"
