@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const WORDS = ["BUILD", "THINGS", "THAT", "MATTER", "KAMLESH"];
-const WORD_DURATION = 1200;
+const WORD_DURATION = 1000;
 
 const Preloader = ({ onFinish }) => {
   const [index, setIndex] = useState(0);

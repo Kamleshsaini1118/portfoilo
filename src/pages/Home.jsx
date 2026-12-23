@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 import HeroSection from "../components/HeroSection";
+import ShowcaseSection from "../components/ShowcaseSection";
 import PageWrapper from "../components/PageWrapper";
 
 const Home = () => {
@@ -227,7 +228,10 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 04/ Oversized Wordmark + Smooth Gradient Band into Black Outro */}
+      {/* 04/ Interactive Tabbed Project Switcher + Skills Marquee */}
+      <ShowcaseSection />
+
+      {/* 05/ Oversized Wordmark + Smooth Gradient Band into Black Outro
       <section className="pt-16 editorial-border-t overflow-hidden">
         <div className="px-5 sm:px-8 md:px-12 lg:px-16 pb-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
@@ -235,7 +239,7 @@ const Home = () => {
               className="font-display text-lg font-medium"
               style={{ color: "var(--accent)" }}
             >
-              04/
+              05/
             </span>
             <p
               className="text-sm sm:text-base max-w-sm sm:text-right"
@@ -254,7 +258,6 @@ const Home = () => {
           </h2>
         </div>
 
-        {/* Organic Gradient Bridge to Pure Black Footer */}
         <div
           className="h-32 sm:h-48 w-full"
           style={{
@@ -262,7 +265,7 @@ const Home = () => {
               "linear-gradient(180deg, var(--bg) 0%, #f5c9b0 34%, #ff5d1f 68%, #0a0a0a 100%)",
           }}
         />
-      </section>
+      </section> */}
     </PageWrapper>
   );
 };

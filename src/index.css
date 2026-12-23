@@ -244,6 +244,26 @@ html.dark .editorial-dots-bg {
   animation: signalPulse 7.5s ease-out infinite;
 }
 
+/* Interactive 04/ Showcase Starburst & Infinite Skills Marquee */
+@keyframes showcaseMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.showcase-marquee {
+  will-change: transform;
+  animation: showcaseMarquee 26s linear infinite;
+}
+
+.showcase-marquee:hover {
+  animation-play-state: paused;
+}
+
+.showcase-star {
+  will-change: transform;
+  animation: spinSlow 14s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ambient-orb-1,
   .ambient-orb-2,
@@ -255,7 +275,9 @@ html.dark .editorial-dots-bg {
   .ambient-float-card,
   .ambient-float-card-alt,
   .ambient-breathe,
-  .ambient-pulse-ring {
+  .ambient-pulse-ring,
+  .showcase-marquee,
+  .showcase-star {
     animation: none !important;
   }
 }
